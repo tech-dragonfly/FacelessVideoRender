@@ -1,6 +1,9 @@
 'use client';
 import { useTemplateStore } from '@/store/templateStore';
 import { useEditorStore } from '@/store/editorStore';
+import TextProperties from '../properties/TextProperties';
+import MediaProperties from '../properties/MediaProperties';
+import AnimationProperties from '../properties/AnimationProperties';
 
 export default function PropertiesPanel() {
   const { selectedElementIds } = useEditorStore();
@@ -39,8 +42,36 @@ export default function PropertiesPanel() {
               onChange={(e) => updateElement(selectedElement.id, { name: e.target.value })}
             />
           </div>
+
+          <div className="flex flex-col gap-2 mt-2 pt-4 border-t border-neutral-700">
+            <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1">Timing</h3>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-neutral-400">Start (ms)</label>
+                <input 
+                  type="number"
+                  className="bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm focus:border-blue-500 outline-none"
+                  value={selectedElement.startAt ?? 0}
+                  step={100}
+                  onChange={(e) => updateElement(selectedElement.id, { startAt: Number(e.target.value) })}
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-xs text-neutral-400">Duration (ms)</label>
+                <input 
+                  type="number"
+                  className="bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm focus:border-blue-500 outline-none"
+                  value={selectedElement.duration ?? 3000}
+                  step={100}
+                  onChange={(e) => updateElement(selectedElement.id, { duration: Number(e.target.value) })}
+                />
+              </div>
+            </div>
+          </div>
           
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-2 mt-2 pt-4 border-t border-neutral-700">
+            <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-1">Layout</h3>
+            <div className="grid grid-cols-2 gap-2">
             <div className="flex flex-col gap-1">
               <label className="text-xs text-neutral-400">X</label>
               <input 
@@ -79,26 +110,17 @@ export default function PropertiesPanel() {
             </div>
           </div>
 
-          {selectedElement.color && (
-             <div className="flex flex-col gap-1">
-               <label className="text-xs text-neutral-400">Color</label>
-               <div className="flex gap-2 items-center">
-                 <input 
-                   type="color"
-                   className="bg-transparent border-none w-8 h-8 rounded cursor-pointer"
-                   value={selectedElement.color}
-                   onChange={(e) => updateElement(selectedElement.id, { color: e.target.value })}
-                 />
-                 <input 
-                   className="bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-sm flex-1 focus:border-blue-500 outline-none"
-                   value={selectedElement.color}
-                   onChange={(e) => updateElement(selectedElement.id, { color: e.target.value })}
-                 />
-               </div>
-             </div>
+            </div>
+          </div>
+
+          {selectedElement.type === 'text' && <TextProperties element={selectedElement} />}
+          {(selectedElement.type === 'video' || selectedElement.type === 'image' || selectedElement.type === 'audio') && (
+            <MediaProperties element={selectedElement} />
           )}
 
-          <div className="flex flex-col gap-2 mt-4">
+          <AnimationProperties element={selectedElement} />
+
+          <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-neutral-700">
             <h3 className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Z-Order</h3>
             <div className="grid grid-cols-2 gap-2">
               <button 

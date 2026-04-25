@@ -1,5 +1,11 @@
 import { create } from 'zustand';
 
+export interface Track {
+  id: string;
+  name: string;
+  type: 'video' | 'audio' | 'text';
+}
+
 export interface Element {
   id: string;
   type: 'image' | 'text' | 'audio' | 'video' | 'shape';
@@ -9,6 +15,17 @@ export interface Element {
   width: number;
   height: number;
   color?: string; // for placeholders
+  
+  // Timeline properties
+  trackId?: string;
+  startAt?: number; // in ms
+  duration?: number; // in ms
+  animations?: {
+    id: string;
+    type: 'fade' | 'slide';
+    duration: number;
+    mode: 'in' | 'out';
+  }[];
 }
 
 export interface TemplateSettings {
@@ -22,6 +39,8 @@ export interface TemplateSettings {
 export interface TemplateState extends TemplateSettings {
   id: string;
   elements: Element[];
+  tracks: Track[];
+
   
   // Actions
   setTemplateSettings: (settings: Partial<TemplateSettings>) => void;
@@ -42,6 +61,11 @@ export const useTemplateStore = create<TemplateState>((set) => ({
   fps: 30,
   backgroundColor: '#000000',
   elements: [],
+  tracks: [
+    { id: 'track-video-1', name: 'Video 1', type: 'video' },
+    { id: 'track-text-1', name: 'Text 1', type: 'text' },
+    { id: 'track-audio-1', name: 'Audio 1', type: 'audio' }
+  ],
 
   setTemplateSettings: (settings) => set((state) => ({ ...state, ...settings })),
   

@@ -88,7 +88,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Editor Foundation | 0/3 | Not started | - |
-| 2. Timeline & Properties | 0/3 | Not started | - |
+| 1. Editor Foundation | 3/3 | Done | 2026-04-25 |
+| 2. Timeline & Properties | 3/3 | Done | 2026-05-15 |
 | 3. Template I/O & JSON Export | 0/2 | Not started | - |
 | 4. Rendering API | 0/3 | Not started | - |
