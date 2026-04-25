@@ -114,66 +114,66 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CANV-01 | — | Pending |
-| CANV-02 | — | Pending |
-| CANV-03 | — | Pending |
-| CANV-04 | — | Pending |
-| CANV-05 | — | Pending |
-| CANV-06 | — | Pending |
-| CANV-07 | — | Pending |
-| CANV-08 | — | Pending |
-| CANV-09 | — | Pending |
-| TIME-01 | — | Pending |
-| TIME-02 | — | Pending |
-| TIME-03 | — | Pending |
-| TIME-04 | — | Pending |
-| TIME-05 | — | Pending |
-| TIME-06 | — | Pending |
-| TIME-07 | — | Pending |
-| TIME-08 | — | Pending |
-| TIME-09 | — | Pending |
-| TIME-10 | — | Pending |
-| TIME-11 | — | Pending |
-| TIME-12 | — | Pending |
-| TIME-13 | — | Pending |
-| PROP-01 | — | Pending |
-| PROP-02 | — | Pending |
-| PROP-03 | — | Pending |
-| PROP-04 | — | Pending |
-| PROP-05 | — | Pending |
-| PROP-06 | — | Pending |
-| PROP-07 | — | Pending |
-| PROP-08 | — | Pending |
-| PROP-09 | — | Pending |
-| PROP-10 | — | Pending |
-| PROP-11 | — | Pending |
-| PROP-12 | — | Pending |
-| TMPL-01 | — | Pending |
-| TMPL-02 | — | Pending |
-| TMPL-03 | — | Pending |
-| TMPL-04 | — | Pending |
-| TMPL-05 | — | Pending |
-| TMPL-06 | — | Pending |
-| TMPL-07 | — | Pending |
-| JSON-01 | — | Pending |
-| JSON-02 | — | Pending |
-| JSON-03 | — | Pending |
-| JSON-04 | — | Pending |
-| JSON-05 | — | Pending |
-| JSON-06 | — | Pending |
-| REND-01 | — | Pending |
-| REND-02 | — | Pending |
-| REND-03 | — | Pending |
-| REND-04 | — | Pending |
-| REND-05 | — | Pending |
-| REND-06 | — | Pending |
-| REND-07 | — | Pending |
-| REND-08 | — | Pending |
+| CANV-01 | Phase 1 | Pending |
+| CANV-02 | Phase 1 | Pending |
+| CANV-03 | Phase 1 | Pending |
+| CANV-04 | Phase 1 | Pending |
+| CANV-05 | Phase 1 | Pending |
+| CANV-06 | Phase 1 | Pending |
+| CANV-07 | Phase 2 | Pending |
+| CANV-08 | Phase 2 | Pending |
+| CANV-09 | Phase 1 | Pending |
+| TIME-01 | Phase 2 | Pending |
+| TIME-02 | Phase 2 | Pending |
+| TIME-03 | Phase 2 | Pending |
+| TIME-04 | Phase 2 | Pending |
+| TIME-05 | Phase 2 | Pending |
+| TIME-06 | Phase 2 | Pending |
+| TIME-07 | Phase 2 | Pending |
+| TIME-08 | Phase 2 | Pending |
+| TIME-09 | Phase 2 | Pending |
+| TIME-10 | Phase 2 | Pending |
+| TIME-11 | Phase 2 | Pending |
+| TIME-12 | Phase 2 | Pending |
+| TIME-13 | Phase 2 | Pending |
+| PROP-01 | Phase 2 | Pending |
+| PROP-02 | Phase 2 | Pending |
+| PROP-03 | Phase 2 | Pending |
+| PROP-04 | Phase 2 | Pending |
+| PROP-05 | Phase 2 | Pending |
+| PROP-06 | Phase 2 | Pending |
+| PROP-07 | Phase 2 | Pending |
+| PROP-08 | Phase 2 | Pending |
+| PROP-09 | Phase 2 | Pending |
+| PROP-10 | Phase 2 | Pending |
+| PROP-11 | Phase 2 | Pending |
+| PROP-12 | Phase 2 | Pending |
+| TMPL-01 | Phase 1 | Pending |
+| TMPL-02 | Phase 3 | Pending |
+| TMPL-03 | Phase 3 | Pending |
+| TMPL-04 | Phase 1 | Pending |
+| TMPL-05 | Phase 3 | Pending |
+| TMPL-06 | Phase 3 | Pending |
+| TMPL-07 | Phase 3 | Pending |
+| JSON-01 | Phase 3 | Pending |
+| JSON-02 | Phase 3 | Pending |
+| JSON-03 | Phase 3 | Pending |
+| JSON-04 | Phase 3 | Pending |
+| JSON-05 | Phase 3 | Pending |
+| JSON-06 | Phase 3 | Pending |
+| REND-01 | Phase 4 | Pending |
+| REND-02 | Phase 4 | Pending |
+| REND-03 | Phase 4 | Pending |
+| REND-04 | Phase 4 | Pending |
+| REND-05 | Phase 4 | Pending |
+| REND-06 | Phase 4 | Pending |
+| REND-07 | Phase 4 | Pending |
+| REND-08 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 48 total
-- Mapped to phases: 0
-- Unmapped: 48 ⚠️
+- Mapped to phases: 48
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-25*
