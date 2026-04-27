@@ -20,17 +20,20 @@ export function useCanvas() {
     fabricRef.current = canvas;
 
     // Setup zoom
+    (window as any).__fabricCanvas = canvas;
+    
     canvas.on('mouse:wheel', function (opt) {
-      const delta = opt.e.deltaY;
-      let zoom = canvas.getZoom();
-      zoom *= 0.999 ** delta;
-      if (zoom > 20) zoom = 20;
-      if (zoom < 0.01) zoom = 0.01;
-      
-      const pointer = canvas.getPointer(opt.e, true); // Use internal method or directly calc
-      canvas.zoomToPoint({ x: opt.e.offsetX, y: opt.e.offsetY } as fabric.Point, zoom);
-      opt.e.preventDefault();
-      opt.e.stopPropagation();
+      if (opt.e instanceof WheelEvent) {
+        const delta = opt.e.deltaY;
+        let zoom = canvas.getZoom();
+        zoom *= 0.999 ** delta;
+        if (zoom > 20) zoom = 20;
+        if (zoom < 0.01) zoom = 0.01;
+        
+        canvas.zoomToPoint({ x: opt.e.offsetX, y: opt.e.offsetY } as fabric.Point, zoom);
+        opt.e.preventDefault();
+        opt.e.stopPropagation();
+      }
     });
 
     // Simple panning
@@ -39,7 +42,7 @@ export function useCanvas() {
     let lastPosY = 0;
 
     canvas.on('mouse:down', function (opt) {
-      if (opt.e.altKey === true) {
+      if (opt.e instanceof MouseEvent && opt.e.altKey === true) {
         isDragging = true;
         canvas.selection = false;
         lastPosX = opt.e.clientX;
@@ -48,7 +51,7 @@ export function useCanvas() {
     });
 
     canvas.on('mouse:move', function (opt) {
-      if (isDragging && opt.e) {
+      if (isDragging && opt.e instanceof MouseEvent) {
         const vpt = canvas.viewportTransform;
         if (vpt) {
           vpt[4] += opt.e.clientX - lastPosX;

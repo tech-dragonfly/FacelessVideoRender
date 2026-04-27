@@ -109,10 +109,7 @@ export default function PropertiesPanel() {
               />
             </div>
           </div>
-
-            </div>
           </div>
-
           {selectedElement.type === 'text' && <TextProperties element={selectedElement} />}
           {(selectedElement.type === 'video' || selectedElement.type === 'image' || selectedElement.type === 'audio') && (
             <MediaProperties element={selectedElement} />

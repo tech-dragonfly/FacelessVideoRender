@@ -51,6 +51,7 @@ export interface TemplateState extends TemplateSettings {
   sendElementBackward: (id: string) => void;
   bringElementToFront: (id: string) => void;
   sendElementToBack: (id: string) => void;
+  loadTemplateState: (newState: Partial<TemplateState>) => void;
 }
 
 export const useTemplateStore = create<TemplateState>((set) => ({
@@ -114,4 +115,6 @@ export const useTemplateStore = create<TemplateState>((set) => ({
     newElements.unshift(element);
     return { elements: newElements };
   }),
+
+  loadTemplateState: (newState) => set((state) => ({ ...state, ...newState })),
 }));
