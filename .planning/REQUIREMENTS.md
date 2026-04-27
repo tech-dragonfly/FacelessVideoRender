@@ -161,14 +161,14 @@
 | JSON-04 | Phase 3 | Pending |
 | JSON-05 | Phase 3 | Pending |
 | JSON-06 | Phase 3 | Pending |
-| REND-01 | Phase 4 | Pending |
-| REND-02 | Phase 4 | Pending |
-| REND-03 | Phase 4 | Pending |
-| REND-04 | Phase 4 | Pending |
-| REND-05 | Phase 4 | Pending |
-| REND-06 | Phase 4 | Pending |
-| REND-07 | Phase 4 | Pending |
-| REND-08 | Phase 4 | Pending |
+| REND-01 | Phase 4 | Complete |
+| REND-02 | Phase 4 | Complete |
+| REND-03 | Phase 4 | Complete |
+| REND-04 | Phase 4 | Complete |
+| REND-05 | Phase 4 | Complete |
+| REND-06 | Phase 4 | Complete |
+| REND-07 | Phase 4 | Complete |
+| REND-08 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 48 total

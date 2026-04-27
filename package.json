@@ -2,10 +2,15 @@
   "name": "faceless-template-editor",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "render-api"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "render-api:build": "npm run build --workspace render-api",
+    "render-api:test": "npm run test --workspace render-api",
     "lint": "next lint"
   },
   "dependencies": {

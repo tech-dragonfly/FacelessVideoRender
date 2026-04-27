@@ -5,20 +5,21 @@
 See: .planning/PROJECT.md (updated 2026-04-25)
 
 **Core value:** Consistent, repeatable video quality through reusable templates
-**Current focus:** Phase 4 — Rendering API
+**Current focus:** Milestone complete — editor + rendering pipeline
 
 ## Current State
-**Phase 4: Rendering API (Ready to execute)**
-- Progress: 72%
+**Phase 4: Rendering API (Completed)**
+- Progress: 100%
 - Recent Updates: 
-  - Completed Phase 3 UAT with 6/6 tests passing.
-  - Created Phase 4 research notes for Playwright, BullMQ, FFmpeg, and Railway deployment.
-  - Created Phase 4 validation strategy covering REND-01 through REND-08.
-  - Planned 3 execution waves for Rendering API implementation, encoding, and deployment.
+  - Created standalone `render-api` workspace with Express, Zod validation, BullMQ/Redis support, and in-memory test mode.
+  - Implemented Playwright frame capture, FFmpeg encoding, download endpoint, and webhook callbacks.
+  - Added Docker/Railway deployment package, env docs, and E2E render verification.
+  - Verified local E2E render produced a downloadable artifact.
 
 ## Next Immediate Steps
-1. Eseguire la Fase 4 con `/gsd-execute-phase 4`.
-2. Dopo l'esecuzione, verificare che un render end-to-end produca un MP4 reale.
+1. Pushare i commit della Fase 4.
+2. Eseguire eventuale review/security pass prima del deploy Railway.
+3. Configurare Railway con Redis, variabili e volume seguendo `render-api/README.md`.
 
 ## Milestone Progress
 
@@ -27,9 +28,9 @@ See: .planning/PROJECT.md (updated 2026-04-25)
 | 1. Editor Foundation | Done | 3/3 |
 | 2. Timeline & Properties | Done | 3/3 |
 | 3. Template I/O & JSON Export | Done | 2/2 |
-| 4. Rendering API | Ready to execute | 0/3 |
+| 4. Rendering API | Done | 3/3 |
 
-Progress: ▓▓▓▓▓▓▓░░░ 72%
+Progress: ▓▓▓▓▓▓▓▓▓▓ 100%
 
 ## Key Decisions Log
 
@@ -49,6 +50,7 @@ None.
 - **2026-04-25**: Phase 1 context gathered - Resume at `.planning/phases/01-editor-foundation/01-CONTEXT.md`
 - **2026-04-27**: Session resumed. Phase 3 artifacts detected as complete; next recommended action is to manually verify Template I/O UI before planning Phase 4.
 - **2026-04-27**: Phase 4 planned with 3 plans: API/queue, Playwright+FFmpeg rendering, Docker/Railway E2E verification.
+- **2026-04-27**: Phase 4 executed. Render API tests passed 17/17, E2E render produced artifact, Docker build and smoke passed.
 
 ---
 *Last updated: 2026-04-27 after Phase 4 planning*

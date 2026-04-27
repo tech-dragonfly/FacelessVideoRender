@@ -31,3 +31,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# render api generated artifacts
+/render-api/dist/
+/render-api/output/
+/render-api/output-test/
+/render-api/.tmp/
+/render-api/tmp-test/

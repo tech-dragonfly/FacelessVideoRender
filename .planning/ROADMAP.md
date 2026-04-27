@@ -9,7 +9,7 @@ From zero to a complete template editor + self-hosted rendering pipeline in 4 ph
 - [ ] **Phase 1: Editor Foundation** - Project setup, state architecture, canvas with Fabric.js, and basic element management
 - [ ] **Phase 2: Timeline & Properties** - Multi-track timeline, properties panel, animations/transitions, undo/redo
 - [ ] **Phase 3: Template I/O & JSON Export** - Save/load templates, JSON export engine, template library
-- [ ] **Phase 4: Rendering API** - Playwright + FFmpeg rendering pipeline, job queue, Docker deployment on Railway
+- [x] **Phase 4: Rendering API** - Playwright + FFmpeg rendering pipeline, job queue, Docker deployment on Railway
 
 ## Phase Details
 
@@ -91,4 +91,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Editor Foundation | 3/3 | Done | 2026-04-25 |
 | 2. Timeline & Properties | 3/3 | Done | 2026-05-15 |
 | 3. Template I/O & JSON Export | 2/2 | Done | 2026-04-27 |
-| 4. Rendering API | 0/3 | Ready to execute | - |
+| 4. Rendering API | 3/3 | Done | 2026-04-27 |
