@@ -1,0 +1,35 @@
+{
+  "name": "faceless-template-editor",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "render-api"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "render-api:build": "npm run build --workspace render-api",
+    "render-api:test": "npm run test --workspace render-api",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "fabric": "^6.0.0",
+    "next": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.3.6",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^8",
+    "eslint-config-next": "15.0.0",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

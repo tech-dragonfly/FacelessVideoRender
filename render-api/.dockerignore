@@ -1,0 +1,9 @@
+node_modules
+dist
+output
+output-test
+.tmp
+tmp-test
+npm-debug.log*
+.env*
+!*.example
