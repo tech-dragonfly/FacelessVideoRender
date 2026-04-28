@@ -4,6 +4,7 @@ import { loadConfig } from './config.js';
 import { BullRenderQueue, RenderQueue } from './queue.js';
 import { RenderRequest } from './schema.js';
 import { processRenderJob } from './jobs/renderJob.js';
+import { isDirectEntrypoint } from './runtime.js';
 
 export async function startWorker() {
   const config = loadConfig();
@@ -41,7 +42,7 @@ export async function startWorker() {
   return { worker, queue, connection, close };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isDirectEntrypoint(import.meta.url)) {
   startWorker().then(({ close }) => {
     process.on('SIGTERM', async () => {
       await close();

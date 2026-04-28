@@ -5,6 +5,7 @@ import { loadConfig, RenderApiConfig } from './config.js';
 import { createRenderQueue, RenderQueue } from './queue.js';
 import { RenderRequest, RenderRequestSchema, validateRenderLimits } from './schema.js';
 import { fileExists } from './storage/files.js';
+import { isDirectEntrypoint } from './runtime.js';
 
 export interface AppDependencies {
   config: RenderApiConfig;
@@ -78,7 +79,7 @@ export async function startServer() {
   return { app, server, queue };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isDirectEntrypoint(import.meta.url)) {
   startServer().catch((error) => {
     console.error(error);
     process.exit(1);
