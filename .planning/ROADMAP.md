@@ -2,7 +2,7 @@
 
 ## Overview
 
-From zero to a complete template editor + self-hosted rendering pipeline in 4 phases. We start with the foundation (project scaffolding, state architecture, and canvas), then build the timeline and properties panel, followed by template I/O and JSON export, and finally the rendering API on Railway. Each phase delivers a working increment — by Phase 2, you can visually design templates; by Phase 4, you render videos.
+From zero to a complete template editor + self-hosted rendering pipeline. The original foundation delivered editor, timeline, template I/O, and rendering API capability; Phase 5 is a corrective rebuild of the editor experience so the frontend matches the expected Shotstack-like workflow and visual quality.
 
 ## Phases
 
@@ -10,6 +10,7 @@ From zero to a complete template editor + self-hosted rendering pipeline in 4 ph
 - [ ] **Phase 2: Timeline & Properties** - Multi-track timeline, properties panel, animations/transitions, undo/redo
 - [ ] **Phase 3: Template I/O & JSON Export** - Save/load templates, JSON export engine, template library
 - [x] **Phase 4: Rendering API** - Playwright + FFmpeg rendering pipeline, job queue, Docker deployment on Railway
+- [ ] **Phase 5: Shotstack-like Editor Rebuild** - Replace the current editor UI with a polished Shotstack-style canvas, toolbars, properties, and multi-track timeline supporting multiple clips per track
 
 ## Phase Details
 
@@ -81,10 +82,32 @@ Plans:
 - [ ] 04-02: FFmpeg encoding, audio mixing, configurable quality/format, webhook callbacks
 - [ ] 04-03: Docker container setup, Railway deployment, end-to-end integration test
 
+### Phase 5: Shotstack-like Editor Rebuild
+**Goal**: Replace the current frontend editor with a polished Shotstack-style editing workspace: large centered canvas, compact vertical toolbars, playback controls, and a real multi-track timeline where users can add tracks of any media type and place multiple clips/items inside each track.
+**Depends on**: Phase 3, Phase 4
+**Requirements**: UI-REBUILD-01, UI-REBUILD-02, UI-REBUILD-03, UI-REBUILD-04, UI-REBUILD-05, UI-REBUILD-06, UI-REBUILD-07, UI-REBUILD-08
+**Success Criteria** (what must be TRUE):
+  1. Editor first screen visually resembles the provided Shotstack reference: top project bar, centered canvas, left insert toolbar, right settings toolbar, transport controls, and timeline below.
+  2. User can add tracks of different categories: video, audio, text, image, shape, and other future media types.
+  3. Each track can contain multiple clips/items of its category, not just one element per track.
+  4. Clips render as draggable/resizable timeline blocks with clear type-specific colors, labels, start time, and duration.
+  5. Selecting a clip or canvas element exposes relevant properties without cluttering the main workspace.
+  6. The UI feels production-grade: restrained colors, compact spacing, predictable controls, and no placeholder-looking crude layout.
+  7. Template JSON export/import remains compatible with the rendering API pipeline.
+  8. The existing inadequate editor surface is replaced or heavily refactored; no “demo toy” UI remains in the primary workflow.
+**Plans**: Not planned yet
+
+Plans:
+- [ ] 05-01: UI specification and Shotstack-like editor layout contract
+- [ ] 05-02: Editor data model update for multi-track, multi-clip timelines
+- [ ] 05-03: Canvas, toolbar, properties, and transport rebuild
+- [ ] 05-04: Timeline rebuild with track creation and multi-clip editing
+- [ ] 05-05: Template I/O/render API integration and UAT polish pass
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -92,3 +115,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Timeline & Properties | 3/3 | Done | 2026-05-15 |
 | 3. Template I/O & JSON Export | 2/2 | Done | 2026-04-27 |
 | 4. Rendering API | 3/3 | Done | 2026-04-27 |
+| 5. Shotstack-like Editor Rebuild | 0/5 | Not planned | — |
