@@ -2,7 +2,7 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-04-25)
+See: .planning/PROJECT.md (updated 2026-04-28)
 
 **Core value:** Consistent, repeatable video quality through reusable templates
 **Current focus:** Milestone complete — editor + rendering pipeline
@@ -15,10 +15,12 @@ See: .planning/PROJECT.md (updated 2026-04-25)
   - Implemented Playwright frame capture, FFmpeg encoding, download endpoint, and webhook callbacks.
   - Added Docker/Railway deployment package, env docs, and E2E render verification.
   - Verified local E2E render produced a downloadable artifact.
+  - Completed security review (`threats_open: 0`), Nyquist validation (`8/8` requirements covered), and conversational UAT (`5/5` passed).
+  - Fixed UAT-discovered runtime entrypoint bug in `render-api` start scripts.
 
 ## Next Immediate Steps
 1. Pushare i commit della Fase 4.
-2. Eseguire eventuale review/security pass prima del deploy Railway.
+2. Completare/archiviare il milestone con `$gsd-complete-milestone`.
 3. Configurare Railway con Redis, variabili e volume seguendo `render-api/README.md`.
 
 ## Milestone Progress
@@ -51,6 +53,7 @@ None.
 - **2026-04-27**: Session resumed. Phase 3 artifacts detected as complete; next recommended action is to manually verify Template I/O UI before planning Phase 4.
 - **2026-04-27**: Phase 4 planned with 3 plans: API/queue, Playwright+FFmpeg rendering, Docker/Railway E2E verification.
 - **2026-04-27**: Phase 4 executed. Render API tests passed 17/17, E2E render produced artifact, Docker build and smoke passed.
+- **2026-04-28**: Phase 4 security, validation, and UAT completed. Security threats open: 0. UAT passed 5/5 after fixing runtime entrypoints.
 
 ---
-*Last updated: 2026-04-27 after Phase 4 planning*
+*Last updated: 2026-04-28 after Phase 4 UAT*

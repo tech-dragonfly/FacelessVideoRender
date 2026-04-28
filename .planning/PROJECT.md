@@ -12,27 +12,26 @@ Consistent, repeatable video quality through reusable templates — design once,
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Visual template editor with canvas (top) and multi-track timeline (bottom) — Phases 1-2
+- ✓ Placeholder elements displayed as colored rectangles with element names on canvas — Phase 1
+- ✓ Drag & drop positioning of elements on canvas — Phase 1
+- ✓ Element types: images, text, audio, voiceover, logos — Phases 1-2
+- ✓ Per-element properties: position (x,y), duration, scale, opacity, animations, transitions — Phase 2
+- ✓ Text properties: font, color, size, entrance/exit animations, position — Phase 2
+- ✓ Audio properties: volume, fade in/out — Phase 2
+- ✓ Transitions between clips: dissolve, fade, wipe, slide — with configurable duration — Phase 2
+- ✓ Multi-track timeline with visual track management — Phase 2
+- ✓ Configurable video settings: any resolution, any aspect ratio (16:9, 9:16, etc.), FPS selection — Phase 1
+- ✓ Save/load templates as local JSON files — Phase 3
+- ✓ Import existing template or start from blank canvas — Phase 3
+- ✓ Export proprietary JSON format optimized for the rendering pipeline — Phase 3
+- ✓ Self-hosted rendering API: receives template JSON + media URLs → produces MP4 — Phase 4
+- ✓ Playwright headless browser for frame-by-frame capture at full quality — Phase 4
+- ✓ FFmpeg for final video encoding (frames + audio → MP4) — Phase 4
 
 ### Active
 
-- [ ] Visual template editor with canvas (top) and multi-track timeline (bottom)
-- [ ] Placeholder elements displayed as colored rectangles with element names on canvas
-- [ ] Drag & drop positioning of elements on canvas
-- [ ] Element types: images, text, audio, voiceover, logos
-- [ ] Per-element properties: position (x,y), duration, scale, opacity, animations, transitions
-- [ ] Text properties: font, color, size, entrance/exit animations, position
-- [ ] Audio properties: volume, fade in/out
-- [ ] Transitions between clips: dissolve, fade, wipe, slide — with configurable duration
-- [ ] Multi-track timeline with visual track management
-- [ ] Configurable video settings: any resolution, any aspect ratio (16:9, 9:16, etc.), FPS selection
-- [ ] Save/load templates as local JSON files
-- [ ] Import existing template or start from blank canvas
-- [ ] Export proprietary JSON format optimized for the rendering pipeline
-- [ ] Self-hosted rendering API: receives template JSON + media URLs → produces MP4
 - [ ] Rendering engine shares same canvas/rendering logic as the editor preview
-- [ ] Playwright headless browser for frame-by-frame capture at full quality
-- [ ] FFmpeg for final video encoding (frames + audio → MP4)
 
 ### Out of Scope
 
@@ -63,10 +62,10 @@ The user has experience with Railway (backend services) and Vercel (frontend hos
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Self-hosted rendering over Shotstack | Zero per-render cost, full control, no API limitations | — Pending |
-| Canvas/CSS + Playwright rendering | Best text/animation quality, same code for preview and render | — Pending |
-| Proprietary JSON format | Not constrained by Shotstack schema, optimized for our pipeline | — Pending |
-| Vercel + Railway split | Frontend static hosting on Vercel, heavy rendering workload on Railway | — Pending |
-| Local JSON file storage | Simplicity for single-user tool, no database needed for v1 | — Pending |
+| Canvas/CSS + Playwright rendering | Best text/animation quality, same code for preview and render | Implemented in Phase 4 with a backend render document; exact shared-renderer parity remains active follow-up |
+| Proprietary JSON format | Not constrained by Shotstack schema, optimized for our pipeline | Implemented in Phase 3 |
+| Vercel + Railway split | Frontend static hosting on Vercel, heavy rendering workload on Railway | Railway-ready Docker package implemented in Phase 4 |
+| Local JSON file storage | Simplicity for single-user tool, no database needed for v1 | Implemented in Phase 3 |
 
 ---
-*Last updated: 2026-04-25 after initialization*
+*Last updated: 2026-04-28 after Phase 4 UAT*
