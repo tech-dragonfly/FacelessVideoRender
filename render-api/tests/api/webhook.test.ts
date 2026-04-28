@@ -20,10 +20,19 @@ test('sendRenderWebhook posts completion payload', async () => {
   if (!address || typeof address === 'string') throw new Error('Unable to bind webhook server');
 
   try {
-    await sendRenderWebhook(`http://127.0.0.1:${address.port}`, { id: 'job-1', state: 'completed' }, 1000);
+    await sendRenderWebhook(`http://127.0.0.1:${address.port}`, { id: 'job-1', state: 'completed' }, 1000, {
+      allowInsecureLocalhost: true
+    });
     assert.deepEqual(received, [{ id: 'job-1', state: 'completed' }]);
   } finally {
     webhookServer.close();
     await once(webhookServer, 'close');
   }
+});
+
+test('sendRenderWebhook rejects insecure localhost by default', async () => {
+  await assert.rejects(
+    () => sendRenderWebhook('http://127.0.0.1:4000', { id: 'job-1' }, 1000),
+    /https|localhost|private/
+  );
 });

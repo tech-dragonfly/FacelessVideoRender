@@ -20,4 +20,4 @@ ENV PORT=4000
 
 EXPOSE 4000
 
-CMD ["npm", "run", "start", "--workspace", "render-api"]
+CMD ["npm", "run", "start:all", "--workspace", "render-api"]

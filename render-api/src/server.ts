@@ -9,7 +9,7 @@ import { fileExists } from './storage/files.js';
 export interface AppDependencies {
   config: RenderApiConfig;
   queue: RenderQueue;
-  processJob?: (id: string, request: RenderRequest) => Promise<void>;
+  processJob?: (id: string, request: RenderRequest) => Promise<unknown>;
 }
 
 export function createApp({ config, queue, processJob }: AppDependencies) {

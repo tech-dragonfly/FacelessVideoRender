@@ -25,6 +25,15 @@ set RENDER_QUEUE_MODE=redis
 npm run dev --workspace render-api
 ```
 
+Run the production-style API and worker in one process:
+
+```bash
+set REDIS_URL=redis://localhost:6379
+set RENDER_QUEUE_MODE=redis
+npm run build --workspace render-api
+npm run start:all --workspace render-api
+```
+
 Useful commands:
 
 ```bash
@@ -107,7 +116,8 @@ Downloads the completed artifact. Returns `409` if the job is not complete.
 4. Add a volume if rendered files must persist across restarts.
 5. Set `RENDER_OUTPUT_DIR` to `RAILWAY_VOLUME_MOUNT_PATH` or a subdirectory under it.
 6. Set healthcheck path to `/health`.
-7. If Chromium crashes under load, increase shared memory in Railway service settings.
+7. Use the default Docker command, which starts the API and worker together via `start:all`.
+8. If Chromium crashes under load, increase shared memory in Railway service settings.
 
 The Docker image uses the official Playwright base image pinned to the installed Playwright version and includes browser dependencies. It also verifies FFmpeg/Chromium via:
 
@@ -117,4 +127,4 @@ npm run smoke:docker --workspace render-api
 
 ## Deployment Shape
 
-For v1, one service can host the API. For production throughput, run API and worker as separate Railway services pointing at the same Redis and output volume.
+For v1, one service can host the API and worker together with the default Docker command. For production throughput, run API and worker as separate Railway services pointing at the same Redis and output volume, overriding the commands to `npm run start --workspace render-api` and `npm run worker --workspace render-api`.
