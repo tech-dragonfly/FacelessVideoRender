@@ -14,10 +14,11 @@ See: .planning/PROJECT.md (updated 2026-04-28)
   - User rejected the current frontend editor as visually poor and missing core editing functionality.
   - Added a corrective phase to rebuild the editor around the supplied Shotstack-style reference.
   - Phase 5 must support tracks of any media type and multiple clips/items per track.
+  - UI design contract approved in `.planning/phases/05-shotstack-like-editor-rebuild/05-UI-SPEC.md`.
 
 ## Next Immediate Steps
-1. Create a UI contract for Phase 5 with `$gsd-ui-phase 5`.
-2. Discuss/plan Phase 5 around replacing the current editor UI, not incremental cosmetic tweaks.
+1. Discuss implementation details for Phase 5 with `$gsd-discuss-phase 5`.
+2. Plan Phase 5 using the approved UI-SPEC as a hard design contract.
 3. Preserve Phase 4 backend/render API work while rebuilding the frontend editing surface.
 
 ## Milestone Progress
@@ -61,6 +62,7 @@ Current frontend editor experience is not acceptable for product use; Phase 5 is
 - **2026-04-27**: Phase 4 executed. Render API tests passed 17/17, E2E render produced artifact, Docker build and smoke passed.
 - **2026-04-28**: Phase 4 security, validation, and UAT completed. Security threats open: 0. UAT passed 5/5 after fixing runtime entrypoints.
 - **2026-04-28**: Phase 5 added as corrective frontend rebuild after user rejected current editor quality and functionality.
+- **2026-04-28**: Phase 5 UI-SPEC approved. Locked Shotstack-like layout, pale neutral workspace, floating toolbars, transport controls, and multi-track/multi-clip timeline contract.
 
 ---
-*Last updated: 2026-04-28 after adding Phase 5*
+*Last updated: 2026-04-28 after Phase 5 UI-SPEC*
