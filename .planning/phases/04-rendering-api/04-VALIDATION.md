@@ -39,6 +39,12 @@ date: 2026-04-28
 | T-04-05 FFmpeg command injection | COVERED | `render-api/tests/encoder/ffmpeg.test.ts` |
 | T-04-07 insecure webhook callback targets | COVERED | `render-api/tests/api/webhook.test.ts` |
 
+## UAT Regression Coverage
+
+| UAT Finding | Validation Status | Test File |
+|-------------|-------------------|-----------|
+| Runtime scripts pointed at non-existent `dist/*.js` entrypoints while TypeScript emits `dist/src/*.js` | COVERED | `render-api/tests/package-scripts.test.ts` verifies `start`, `start:all`, and `worker` scripts point at built entrypoints and direct entrypoint detection handles resolved Windows paths. |
+
 ## Manual Verification
 
 - Render a 1-2 second sample from an exported Phase 3 JSON file.
@@ -68,7 +74,7 @@ date: 2026-04-28
 
 | Command | Result |
 |---------|--------|
-| `npm run test --workspace render-api` | Passed, 20/20 tests |
+| `npm run test --workspace render-api` | Passed, 20/20 tests before UAT runtime script fix; passed, 24/24 tests after fix |
 | `npm run test:api --workspace render-api` | Passed, 8/8 tests |
 | `npm run test:render --workspace render-api` | Passed, 1/1 test |
 | `npm run test:e2e --workspace render-api` | Passed, 1/1 test |
