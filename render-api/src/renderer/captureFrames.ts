@@ -29,6 +29,7 @@ export async function captureFrames({ tempDir, request, onProgress }: CaptureFra
       },
       deviceScaleFactor: 1
     });
+    await page.route('**/*', (route) => route.abort());
 
     for (let index = 0; index < frameCount; index += 1) {
       const timeMs = Math.floor((index / request.template.fps) * 1000);

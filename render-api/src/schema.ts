@@ -1,4 +1,9 @@
 import { z } from 'zod';
+import { isSafeCssColor } from './renderer/cssSafety.js';
+
+const SafeCssColorSchema = z.string().refine(isSafeCssColor, {
+  message: 'Must be a safe CSS color'
+});
 
 export const AnimationSchema = z.object({
   id: z.string(),
@@ -15,7 +20,7 @@ export const ElementSchema = z.object({
   y: z.number(),
   width: z.number().positive(),
   height: z.number().positive(),
-  color: z.string().optional(),
+  color: SafeCssColorSchema.optional(),
   trackId: z.string().optional(),
   startAt: z.number().nonnegative().optional(),
   duration: z.number().positive().optional(),
@@ -35,7 +40,7 @@ export const TemplateSchema = z.object({
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   fps: z.number().int().positive(),
-  backgroundColor: z.string(),
+  backgroundColor: SafeCssColorSchema,
   elements: z.array(ElementSchema),
   tracks: z.array(TrackSchema),
   thumbnail: z.string().optional()

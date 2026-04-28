@@ -40,3 +40,24 @@ test('POST /render rejects malformed templates before queueing', async () => {
     await server.close();
   }
 });
+
+test('POST /render rejects CSS url colors before queueing', async () => {
+  const server = await startTestServer();
+  try {
+    const response = await fetch(`${server.baseUrl}/render`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        template: sampleTemplate({ backgroundColor: 'url(http://169.254.169.254/latest/meta-data/)' }),
+        media: {},
+        output: { format: 'mp4', quality: 'draft' }
+      })
+    });
+
+    assert.equal(response.status, 400);
+    const body = await response.json() as { error: string };
+    assert.equal(body.error, 'Invalid render request');
+  } finally {
+    await server.close();
+  }
+});

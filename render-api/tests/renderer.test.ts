@@ -30,3 +30,10 @@ test('renderTemplateDocument includes template dimensions and visible elements',
   assert.match(html, /height: 180px/);
   assert.match(html, /data-id="title"/);
 });
+
+test('renderTemplateDocument rejects CSS url values', () => {
+  assert.throws(
+    () => renderTemplateDocument(sampleTemplate({ backgroundColor: 'url(http://169.254.169.254/latest/meta-data/)' }), 0),
+    /safe CSS color/
+  );
+});

@@ -1,4 +1,5 @@
 import { Template } from '../schema.js';
+import { assertSafeCssColor } from './cssSafety.js';
 
 function escapeHtml(value: string): string {
   return value
@@ -10,6 +11,7 @@ function escapeHtml(value: string): string {
 }
 
 export function renderTemplateDocument(template: Template, timeMs = 0): string {
+  const backgroundColor = assertSafeCssColor(template.backgroundColor, 'template.backgroundColor');
   const visibleElements = template.elements.filter((element) => {
     const start = element.startAt ?? 0;
     const end = start + (element.duration ?? 1000);
@@ -17,7 +19,7 @@ export function renderTemplateDocument(template: Template, timeMs = 0): string {
   });
 
   const elementsMarkup = visibleElements.map((element) => {
-    const fill = element.color || '#3b82f6';
+    const fill = assertSafeCssColor(element.color || '#3b82f6', `element.${element.id}.color`);
     const label = escapeHtml(element.name);
     const opacity = element.type === 'audio' ? 0.2 : 0.85;
     return `
@@ -26,7 +28,7 @@ export function renderTemplateDocument(template: Template, timeMs = 0): string {
         top: ${element.y}px;
         width: ${element.width}px;
         height: ${element.height}px;
-        background: ${escapeHtml(fill)};
+        background: ${fill};
         opacity: ${opacity};
       ">
         <span>${label}</span>
@@ -43,14 +45,14 @@ export function renderTemplateDocument(template: Template, timeMs = 0): string {
       width: ${template.width}px;
       height: ${template.height}px;
       overflow: hidden;
-      background: ${template.backgroundColor};
+      background: ${backgroundColor};
       font-family: Arial, sans-serif;
     }
     #frame {
       position: relative;
       width: ${template.width}px;
       height: ${template.height}px;
-      background: ${template.backgroundColor};
+      background: ${backgroundColor};
     }
     .element {
       position: absolute;
